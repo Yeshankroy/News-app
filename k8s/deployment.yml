@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: news-react-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: news-react
+  template:
+    metadata:
+      labels:
+        app: news-react
+    spec:
+      containers:
+      - name: news-react
+        image: yeshank/news-react-app:latest
+        ports:
+        - containerPort: 80
