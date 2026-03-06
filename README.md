@@ -8,11 +8,8 @@ The application fetches news using an external API and is deployed through an au
 
 # 🚀 Project Architecture
 
-```
-<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/415f3041-f131-4c95-9610-40ce31254cf3" />
-```
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/68e3dd1e-d1bb-4e2a-99f9-4e59cf9f9723" />
 
----
 
 # 🛠️ Tech Stack
 
