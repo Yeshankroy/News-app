@@ -1,0 +1,9 @@
+version: "3.9"
+
+services:
+  news-react-app:
+    build: .
+    container_name: news-react-app
+    ports:
+      - "80:80"
+    restart: unless-stopped
