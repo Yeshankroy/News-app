@@ -1,29 +1,31 @@
-# 📰 News React App (Dockerized)
+# 📰 News React App – Full DevOps CI/CD Pipeline
 
-A **React-based News Application** that fetches the latest headlines using a news API and displays them with **infinite scrolling**.
-The application is containerized using **Docker** and served via **Nginx** for production deployment.
+This project demonstrates a **complete DevOps pipeline** for deploying a React application using modern DevOps tools and Kubernetes.
+
+The application fetches news using an external API and is deployed through an automated CI/CD pipeline.
 
 ---
 
-# 🚀 Features
+# 🚀 Project Architecture
 
-* Latest news headlines by **category**
-* **Infinite scrolling** for continuous news loading
-* Responsive UI built with **React**
-* Containerized with **Docker**
-* Production-ready static serving via **Nginx**
-* Easy deployment using **Docker Compose**
+```
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/415f3041-f131-4c95-9610-40ce31254cf3" />
+```
 
 ---
 
 # 🛠️ Tech Stack
 
-* React.js
-* JavaScript (ES6)
-* Bootstrap
-* Docker
-* Nginx
-* REST API
+* **Frontend:** React.js
+* **Containerization:** Docker
+* **CI Pipeline:** GitHub Actions
+* **Image Registry:** Docker Hub
+* **CD (GitOps):** ArgoCD
+* **Container Orchestration:** Kubernetes
+* **Ingress:** NGINX Ingress Controller
+* **Load Balancer:** MetalLB
+* **Monitoring:** Prometheus
+* **Visualization:** Grafana
 
 ---
 
@@ -32,189 +34,163 @@ The application is containerized using **Docker** and served via **Nginx** for p
 ```
 News-React-App
 │
-├── node_modules/          # Installed dependencies
-├── public/                # Static assets (index.html, icons)
-├── src/                   # React application source code
+├── .github/workflows
+│   └── ci.yml              # GitHub Actions CI pipeline
 │
-├── .dockerignore          # Files ignored during Docker build
-├── .env                   # Environment variables (API key)
-├── .gitignore             # Git ignored files
+├── k8s
+│   ├── deployment.yaml     # Kubernetes deployment
+│   ├── service.yaml        # Kubernetes service
+│   └── ingress.yaml        # NGINX ingress configuration
 │
-├── Dockerfile             # Multi-stage Docker build
-├── docker-compose.yml     # Container orchestration
+├── src                     # React application source code
+├── public                  # Static files
 │
-├── package.json           # Project metadata & dependencies
-├── package-lock.json      # Dependency lock file
+├── Dockerfile              # Multi-stage Docker build
+├── docker-compose.yml      # Local container setup
 │
-├── sampleOutput.json      # Sample API output for testing
+├── package.json
+├── package-lock.json
 │
-└── README.md              # Project documentation
+└── README.md
 ```
 
 ---
 
-# ⚙️ Installation (Local Development)
+# ⚙️ CI/CD Pipeline
 
-Clone the repository:
+The CI/CD pipeline automatically builds and deploys the application.
 
-```
-git clone https://github.com/yourusername/news-react-app.git
-```
+### CI (GitHub Actions)
 
-Navigate to the project directory:
+When code is pushed to GitHub:
 
-```
-cd News-React-App
-```
+1. Checkout repository
+2. Build Docker image
+3. Push image to Docker Hub
 
-Install dependencies:
+Workflow file:
 
 ```
-npm install
-```
-
-Run the development server:
-
-```
-npm start
-```
-
-Open in browser:
-
-```
-http://localhost:3000
+.github/workflows/ci.yml
 ```
 
 ---
 
-# 🔑 Environment Variables
+### CD (ArgoCD)
 
-Create a `.env` file in the project root:
-
-```
-REACT_APP_NEWS_API_KEY=your_api_key_here
-```
-
----
-
-# 🐳 Running with Docker
-
-Build and start the container:
+ArgoCD monitors the Git repository and deploys the application automatically to Kubernetes.
 
 ```
-docker compose up --build -d
-```
-
-Check running containers:
-
-```
-docker ps
-```
-
-Access the application:
-
-```
-http://localhost:8080
-```
-
-Or from another machine:
-
-```
-http://SERVER-IP:8080
-```
-
-Example:
-
-```
-http://192.168.44.131:8080
+kubectl apply -f argocd-app.yaml
 ```
 
 ---
 
-# 📦 Dockerfile Overview
+# 🐳 Docker Build
 
-The application uses a **multi-stage Docker build**:
-
-### Stage 1 – Builder
-
-* Uses Node.js
-* Installs dependencies
-* Builds React production bundle
-
-### Stage 2 – Production
-
-* Uses Nginx
-* Serves optimized React build files
-
-Architecture:
+Build image locally:
 
 ```
-React Source Code
-        ↓
-Docker Build (Node)
-        ↓
-Production Build
-        ↓
-Nginx Server
-        ↓
-Browser
+docker build -t yeshank/news-react-app .
+```
+
+Run container:
+
+```
+docker run -p 8080:80 yeshank/news-react-app
 ```
 
 ---
 
-# ▶️ Docker Compose Configuration
+# ☸️ Kubernetes Deployment
+
+Apply Kubernetes manifests:
 
 ```
-version: "3.9"
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+kubectl apply -f k8s/ingress.yaml
+```
 
-services:
-  news-react-app:
-    build: .
-    container_name: news-react-app
-    ports:
-      - "8080:80"
+Check resources:
+
+```
+kubectl get pods
+kubectl get svc
+kubectl get ingress
 ```
 
 ---
 
-# 🧪 Testing
+# 🌐 Ingress + MetalLB
 
-Once the container is running, open:
+Ingress exposes the application through a domain.
+
+Example domain:
 
 ```
-http://localhost:8080
+http://news.local
 ```
 
-You should see the latest news headlines loaded from the API with infinite scrolling.
+MetalLB provides LoadBalancer support for bare-metal clusters.
 
 ---
 
-# 📌 Future Improvements
+# 📊 Monitoring Stack
 
-* Add backend API proxy for secure API key usage
-* Implement CI/CD pipeline
-* Deploy to Kubernetes
-* Add caching and performance optimization
-* Add authentication and user preferences
+Monitoring is implemented using Prometheus and Grafana.
+
+Install using Helm:
+
+```
+helm install monitoring prometheus-community/kube-prometheus-stack
+```
+
+Access Grafana:
+
+```
+kubectl port-forward svc/monitoring-grafana 3000:80
+```
+
+Login:
+
+```
+username: admin
+password: <retrieved from kubernetes secret>
+```
+
+---
+
+# 🔍 Observability
+
+Metrics collected include:
+
+* Pod CPU usage
+* Memory consumption
+* Kubernetes cluster health
+* Container performance
+
+Visualized through Grafana dashboards.
 
 ---
 
-# 🤝 Contributing
+# 🎯 Key DevOps Concepts Demonstrated
 
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a new branch
-3. Commit your changes
-4. Submit a pull request
-
----
-
-# 📄 License
-
-This project is licensed under the **MIT License**.
+* CI/CD automation
+* GitOps deployment
+* Kubernetes networking
+* Container orchestration
+* Infrastructure monitoring
+* Production-style DevOps architecture
 
 ---
+
+# 👨‍💻 Author
+
+**Yeshank Roy**
+
+Cloud / DevOps Engineer
+Passionate about Kubernetes, DevOps Automation, and Cloud Infrastructure.
 
 # 👨‍💻 Author
 
