@@ -64,6 +64,8 @@ When code is pushed to GitHub:
 1. Checkout repository
 2. Build Docker image
 3. Push image to Docker Hub
+<img width="1912" height="834" alt="image" src="https://github.com/user-attachments/assets/9159ecd2-b8d7-4755-b0dc-755384bab4bb" />
+
 
 Workflow file:
 
@@ -188,11 +190,6 @@ Visualized through Grafana dashboards.
 
 Cloud / DevOps Engineer
 Passionate about Kubernetes, DevOps Automation, and Cloud Infrastructure.
-
-# 👨‍💻 Author
-
-**Yeshank Roy**
-Cloud / DevOps Engineer
 
 
 ---------------------------- To Run Without Docker -------------------------------------
