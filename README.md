@@ -192,7 +192,7 @@ Cloud / DevOps Engineer
 Passionate about Kubernetes, DevOps Automation, and Cloud Infrastructure.
 
 
----------------------------- To Run Without Docker -------------------------------------
+--------To Run Without Docker -------------
 
 
 # Getting Started with Create React App
